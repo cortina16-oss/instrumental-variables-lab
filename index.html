@@ -350,6 +350,18 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <p>The error term from the regression, <var>u</var>, should just be ε, the random part of <var>Y</var> that has nothing to do with <var>X</var>. Instead, it also includes δ<var>U</var>, the part of <var>Y</var> caused by the omitted variable. Because <var>X</var> contains γ<var>U</var> and the error contains δ<var>U</var>, the two share a component, causing Cov(<var>X</var>, <var>u</var>) ≠ 0.</p>
     <div class="lab">A concrete case</div>
     <p>Let schooling have no effect on earnings (β = 0), let ability be a positive cause of both schooling and earnings (γ = δ = 1), and give each independent source, <var>U</var>, <var>v</var>, and ε, a variance of 1. Then Var(<var>X</var>) = γ²Var(<var>U</var>) + Var(<var>v</var>) = 2, and OLS converges to 0 + 1/2 = 0.5. Because the true effect β = 0, all of that 0.5 is bias.</p>
+    <details class="why-box">
+      <summary>See how this variance is derived</summary>
+      <div class="stack" style="gap:10px">
+        <p><strong>1. Use the rule for the variance of a sum.</strong> For any two variables <var>A</var> and <var>B</var> and a constant <var>a</var>,</p>
+        <div class="deriv"><div>Var(<var>aA</var> + <var>B</var>) = <var>a</var>²·Var(<var>A</var>) + Var(<var>B</var>) + 2<var>a</var>·Cov(<var>A</var>, <var>B</var>)</div></div>
+        <p><strong>2. Apply it to <var>X</var> = γ<var>U</var> + <var>v</var>.</strong></p>
+        <div class="deriv"><div>Var(<var>X</var>) = γ²·Var(<var>U</var>) + Var(<var>v</var>) + 2γ·Cov(<var>U</var>, <var>v</var>)</div></div>
+        <p><strong>3. Drop the covariance term.</strong> <var>v</var> is the part of <var>X</var> that has nothing to do with <var>U</var>, so Cov(<var>U</var>, <var>v</var>) = 0, which leaves Var(<var>X</var>) = γ²·Var(<var>U</var>) + Var(<var>v</var>). With γ = 1 and Var(<var>U</var>) = Var(<var>v</var>) = 1, Var(<var>X</var>) = 1·1 + 1 = 2.</p>
+        <p><strong>Why γ is squared.</strong> Variance is measured in squared units. Multiplying <var>U</var> by γ stretches every deviation from the mean by γ, so it stretches every squared deviation by γ². If γ = 2, the deviations double and the variance quadruples.</p>
+        <p><strong>Why the bias is 1/2.</strong> The bias is Cov(<var>X</var>, <var>u</var>) / Var(<var>X</var>). The numerator is γδ·Var(<var>U</var>) = 1·1·1 = 1, and the denominator is 2, so OLS converges to β + 1/2 = 0 + 0.5.</p>
+      </div>
+    </details>
     <p>That is a sizable return to schooling built entirely from ability. OLS would lead us to conclude that a 1-point increase in the schooling variable produces a .5 increase in the earnings variable even though, in reality, increases in schooling have no effect on earnings.</p>
     <figure class="fig">
       <svg viewBox="0 0 560 220" role="img" aria-label="Path diagram: ability causes both schooling and earnings with coefficients of 1; schooling has no effect on earnings">
