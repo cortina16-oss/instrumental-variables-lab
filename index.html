@@ -338,7 +338,7 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <div class="deriv"><div><var>Y</var> = β<var>X</var> + (δ<var>U</var> + ε) <span class="c">so <var>u</var> = δ<var>U</var> + ε</span></div>
       <div>Cov(<var>X</var>, <var>u</var>) = Cov(γ<var>U</var> + <var>v</var>, δ<var>U</var> + ε) = γδ·Var(<var>U</var>)</div></div>
     <details class="why-box">
-      <summary>Show how this covariance is derived</summary>
+      <summary>See how this covariance is derived</summary>
       <div class="stack" style="gap:10px">
         <p><strong>1. Expand the covariance.</strong> Covariance is linear in each of its two arguments: sums split apart and constants factor out. Every part of the first argument is therefore paired with every part of the second:</p>
         <div class="deriv"><div>Cov(γ<var>U</var> + <var>v</var>, δ<var>U</var> + ε) = γδ·Cov(<var>U</var>, <var>U</var>) + γ·Cov(<var>U</var>, ε) + δ·Cov(<var>v</var>, <var>U</var>) + Cov(<var>v</var>, ε)</div></div>
@@ -388,7 +388,7 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <p>Using covariance algebra, we can derive the covariance between <var>X</var> and <var>u</var> as</p>
     <div class="deriv"><div>Cov(<var>X</var>, <var>u</var>) = α·Var(<var>u</var>) / (1 − αβ)</div></div>
     <details class="why-box">
-      <summary>Show how this covariance is derived</summary>
+      <summary>See how this covariance is derived</summary>
       <div class="stack" style="gap:10px">
         <p><strong>1. Split <var>X</var> into its two parts.</strong> The solved equation is a weighted sum of <var>u</var> and <var>e</var>:</p>
         <div class="deriv"><div><var>X</var> = [α / (1 − αβ)]·<var>u</var> + [1 / (1 − αβ)]·<var>e</var></div></div>
@@ -443,7 +443,7 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <div class="deriv"><div>Cov(<var>X</var>*, <var>u</var> − β<var>w</var>) = −β·Var(<var>w</var>)</div>
       <div>plim <i class=hat>β</i><sub>OLS</sub> = β · <span class="frac"><span>Var(<var>X</var>)</span><span>Var(<var>X</var>) + Var(<var>w</var>)</span></span></div></div>
     <details class="why-box">
-      <summary>Show how these are derived</summary>
+      <summary>See how these are derived</summary>
       <div class="stack" style="gap:10px">
         <p><strong>The covariance.</strong> Expand the covariance term by term, using the fact that covariance is linear:</p>
         <div class="deriv"><div>Cov(<var>X</var> + <var>w</var>, <var>u</var> − β<var>w</var>) = Cov(<var>X</var>, <var>u</var>) − β·Cov(<var>X</var>, <var>w</var>) + Cov(<var>w</var>, <var>u</var>) − β·Cov(<var>w</var>, <var>w</var>)</div></div>
