@@ -337,6 +337,16 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <p><var>U</var> is a component of both <var>Y</var> and <var>X</var>, but <var>U</var> is not measured, so the regression of <var>Y</var> on <var>X</var> cannot include it. Everything that is not β<var>X</var> counts as error:</p>
     <div class="deriv"><div><var>Y</var> = β<var>X</var> + (δ<var>U</var> + ε) <span class="c">so <var>u</var> = δ<var>U</var> + ε</span></div>
       <div>Cov(<var>X</var>, <var>u</var>) = Cov(γ<var>U</var> + <var>v</var>, δ<var>U</var> + ε) = γδ·Var(<var>U</var>)</div></div>
+    <details class="why-box">
+      <summary>Show why this covariance equals γδ·Var(<var>U</var>)</summary>
+      <div class="stack" style="gap:10px">
+        <p><strong>1. Expand the covariance.</strong> Covariance is linear in each of its two arguments: sums split apart and constants factor out. Every part of the first argument is therefore paired with every part of the second:</p>
+        <div class="deriv"><div>Cov(γ<var>U</var> + <var>v</var>, δ<var>U</var> + ε) = γδ·Cov(<var>U</var>, <var>U</var>) + γ·Cov(<var>U</var>, ε) + δ·Cov(<var>v</var>, <var>U</var>) + Cov(<var>v</var>, ε)</div></div>
+        <p><strong>2. Drop the cross terms.</strong> In this model, <var>U</var>, <var>v</var>, and ε are separate, independent sources. ε is the part of <var>Y</var> unrelated to anything else in the model, and <var>v</var> is the part of <var>X</var> that has nothing to do with <var>U</var>. So Cov(<var>U</var>, ε) = Cov(<var>v</var>, <var>U</var>) = Cov(<var>v</var>, ε) = 0, and the last three terms drop out.</p>
+        <p><strong>3. Simplify what remains.</strong> A variable's covariance with itself is its variance, so Cov(<var>U</var>, <var>U</var>) = Var(<var>U</var>), which leaves γδ·Var(<var>U</var>).</p>
+        <p><strong>What the result means.</strong> <var>U</var> is the only ingredient that <var>X</var> and the error share. <var>X</var> contains γ units of it and the error contains δ units, so their covariance is γδ times the variance of that shared ingredient. The covariance grows with how strongly <var>U</var> affects each variable and with how much <var>U</var> varies. If either γ or δ is zero, <var>U</var> is not a common cause, and the covariance is zero. If the other sources were related, for example if <var>v</var> and ε were correlated, that correlation would be a second source of endogeneity and would add Cov(<var>v</var>, ε) to the total.</p>
+      </div>
+    </details>
     <p>The error term from the regression, <var>u</var>, should just be ε, the random part of <var>Y</var> that has nothing to do with <var>X</var>. Instead, it also includes δ<var>U</var>, the part of <var>Y</var> caused by the omitted variable. Because <var>X</var> contains γ<var>U</var> and the error contains δ<var>U</var>, the two share a component, causing Cov(<var>X</var>, <var>u</var>) ≠ 0.</p>
     <div class="lab">A concrete case</div>
     <p>Let schooling have no effect on earnings (β = 0), let ability be a positive cause of both schooling and earnings (γ = δ = 1), and give each independent source, <var>U</var>, <var>v</var>, and ε, a variance of 1. Then Var(<var>X</var>) = γ²Var(<var>U</var>) + Var(<var>v</var>) = 2, and OLS converges to 0 + 1/2 = 0.5. Because the true effect β = 0, all of that 0.5 is bias.</p>
