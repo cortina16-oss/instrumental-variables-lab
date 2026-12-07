@@ -454,6 +454,7 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
     <p>Nothing about <var>Y</var> has changed; it is the same equation written in terms of <var>X</var>*. The error term in the regression of <var>Y</var> on <var>X</var>* should just be <var>u</var>, the part of performance that conscientiousness does not explain. Instead, it also includes −β<var>w</var>, the measurement error scaled by the effect. Because <var>X</var>* contains +<var>w</var> and the error contains −β<var>w</var>, the two share a component, causing Cov(<var>X</var>*, <var>u</var> − β<var>w</var>) ≠ 0. Using covariance algebra, we can derive that covariance and the value OLS converges to as</p>
     <div class="deriv"><div>Cov(<var>X</var>*, <var>u</var> − β<var>w</var>) = −β·Var(<var>w</var>)</div>
       <div>plim <i class=hat>β</i><sub>OLS</sub> = β · <span class="frac"><span>Var(<var>X</var>)</span><span>Var(<var>X</var>) + Var(<var>w</var>)</span></span></div></div>
+    <p>If <var>X</var> were measured perfectly, Var(<var>w</var>) would be zero, and OLS would function as intended. The larger Var(<var>w</var>) is (i.e., the more measurement error in the measure of <var>X</var>), the larger the denominator and the more OLS underestimates β (assuming β is positive).</p>
     <details class="why-box">
       <summary>See how these are derived</summary>
       <div class="stack" style="gap:10px">
