@@ -317,7 +317,7 @@ footer{padding-block:28px 48px; font-size:.82rem; color:var(--muted); border-top
   <div class="secnum">§1 · THE PROBLEM</div>
   <h2>Endogeneity: when <var>X</var> is tangled up with the error term</h2>
   <div class="prose stack">
-    <p>In the model <var>Y</var> = β<sub>0</sub> + β<sub>1</sub><var>X</var> + <var>u</var>, the error term <var>u</var> contains the effect of every other cause of <var>Y</var>. OLS recovers the causal effect β<sub>1</sub> only if <var>X</var> is uncorrelated with <var>u</var>. When it is not, <var>X</var> is <strong>endogenous</strong>, and OLS converges to the wrong value:</p>
+    <p>In the model <var>Y</var> = β<sub>0</sub> + β<sub>1</sub><var>X</var> + <var>u</var>, the error term <var>u</var> contains the effect of every other cause of <var>Y</var> (that is, every cause other than <var>X</var>). OLS recovers the causal effect β<sub>1</sub> only if <var>X</var> is uncorrelated with <var>u</var>. When it is not, <var>X</var> is <strong>endogenous</strong>, and OLS converges to the wrong value:</p>
     <p class="fn" style="margin-top:0">Throughout, β (or β<sub>1</sub>) denotes the true unstandardized coefficient in the population (the effect of a 1-unit change in <var>X</var> on <var>Y</var>), and β̂ denotes its estimate from a sample. This follows the econometric convention; in APA style, the estimate would be written <var>b</var>, and β would denote a standardized coefficient.</p>
   </div>
   <div class="eq prose">plim β̂<sub>OLS</sub> = β<sub>1</sub> + <span class="frac"><span>Cov(<var>X</var>, <var>u</var>)</span><span>Var(<var>X</var>)</span></span></div>
